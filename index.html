@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Repository Year in Review 2025</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #FFC107 0%, #FFA000 100%);
+            color: #333;
+            overflow: hidden;
+        }
+
+        .slideshow-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 60px;
+            background: white;
+            position: absolute;
+            top: 0;
+            left: 0;
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hero Slide */
+        .hero-slide {
+            background: linear-gradient(135deg, #FFC107 0%, #FFA000 100%);
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        .hero-slide h1 {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero-number {
+            font-size: 12rem;
+            font-weight: 700;
+            margin: 2rem 0;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Regular Slides */
+        .slide h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #333;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .slide-content {
+            width: 100%;
+            max-width: 1400px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 500px;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .chart-container-fullscreen {
+            width: 100%;
+            height: calc(100vh - 200px);
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        /* Contributors Bar Chart */
+        .contributors-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contributor-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #FFC107;
+        }
+
+        .contributor-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .contributor-count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFA000;
+        }
+
+        /* Words Cloud */
+        .words-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .word-item {
+            background: linear-gradient(135deg, #FFC107 0%, #FFA000 100%);
+            color: #1a1a1a;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .word-count {
+            background: rgba(255,255,255,0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Files List */
+        .files-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .file-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #FFA000;
+        }
+
+        .file-name {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #333;
+            flex: 1;
+            word-break: break-all;
+        }
+
+        .file-changes {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #FFA000;
+            margin-left: 1rem;
+        }
+
+        /* Timeline */
+        .timeline-container {
+            margin-top: 2rem;
+        }
+
+        /* Heatmap Style for Weekday/Hour */
+        .heatmap-container {
+            margin-top: 2rem;
+        }
+
+        .heatmap-grid {
+            display: grid;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .heatmap-cell {
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Branches Summary */
+        .branches-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #FFC107 0%, #FFA000 100%);
+            color: #1a1a1a;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+        }
+
+        .stat-value {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .stat-label {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Celebration Slide */
+        .celebration-slide {
+            background: linear-gradient(135deg, #FFC107 0%, #FFA000 50%, #FF8F00 100%);
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        .celebration-slide h1 {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .celebration-slide p {
+            font-size: 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .emoji {
+            font-size: 6rem;
+            margin: 2rem 0;
+            display: block;
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .slide {
+                display: flex !important;
+                page-break-after: always;
+                page-break-inside: avoid;
+                position: relative;
+            }
+
+            .nav-dots {
+                display: none;
+            }
+
+            .slide h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero-number {
+                font-size: 8rem;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .error {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading" class="loading">Loading data...</div>
+    <div id="error" class="error" style="display: none;"></div>
+    
+    <div class="slideshow-container" id="slideshow" style="display: none;">
+        <!-- Slide 1: Hero -->
+        <div class="slide hero-slide active" data-slide="0">
+            <h1>За 2025 год команда BUS🚌 сделала</h1>
+            <div class="hero-number" id="total-commits">0</div>
+            <h1 class="hero-subtitle">комитов.</div>
+        </div>
+
+        <!-- Slide 2: Contributors -->
+        <div class="slide" data-slide="1">
+            <h2>А кто именно это сделал?</h2>
+            <div class="slide-content">
+                <div class="chart-container-fullscreen">
+                    <canvas id="contributors-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Top Words -->
+        <div class="slide" data-slide="2">
+            <h2>Самые частые слова которыми мы назвали наши коммиты :D</h2>
+            <div class="slide-content">
+                <div class="words-container" id="words-container"></div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Top Files -->
+        <div class="slide" data-slide="3">
+            <h2>Файлы которые мы трогали больше всего</h2>
+            <div class="slide-content">
+                <ul class="files-list" id="files-list"></ul>
+            </div>
+        </div>
+
+        <!-- Slide 5: Monthly Timeline -->
+        <div class="slide" data-slide="4">
+            <h2>Как мы взлетали с 0 до 1000 коммитов</h2>
+            <div class="slide-content">
+                <div class="chart-container">
+                    <canvas id="monthly-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Weekday & Hour -->
+        <div class="slide" data-slide="5">
+            <h2>И когда вы только успеваете🤔?</h2>
+            <div class="slide-content">
+                <div class="chart-container">
+                    <canvas id="weekday-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="hour-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Branches -->
+        <div class="slide" data-slide="6">
+            <h2>Ветки и мерджи</h2>
+            <div class="slide-content">
+                <div class="branches-summary">
+                    <div class="stat-card">
+                        <div class="stat-label">Всего веток</div>
+                        <div class="stat-value" id="total-branches">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Из них активных</div>
+                        <div class="stat-value" id="active-branches">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">И наших любых мерджей</div>
+                        <div class="stat-value" id="merge-commits">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Celebration -->
+        <div class="slide celebration-slide" data-slide="7">
+            <span class="emoji">🎉</span>
+            <h1>Продуктивный год получился!</h1>
+            <p>Спасибо за все ваши коммиты и труды в 2025 году!</p>
+            <p style="margin-top: 2rem; font-size: 1.5rem; opacity: 0.8;">Всех люблю, всех с новым годом ваш CTO🚌</p>
+        </div>
+
+        <!-- Navigation Dots -->
+        <div class="nav-dots" id="nav-dots"></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        let data = null;
+        let charts = {};
+
+        // Load data
+        async function loadData() {
+            try {
+                const response = await fetch('data.json');
+                if (!response.ok) {
+                    throw new Error('Failed to load data.json. Please run: node analyze.js');
+                }
+                data = await response.json();
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('slideshow').style.display = 'block';
+                initializeSlideshow();
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('error').style.display = 'flex';
+                document.getElementById('error').textContent = 
+                    `Error: ${error.message}\n\nPlease run: node analyze.js`;
+            }
+        }
+
+        function initializeSlideshow() {
+            // Set hero number
+            document.getElementById('total-commits').textContent = 
+                data.totalCommits.toLocaleString() + "🤯";
+
+            // Create navigation dots
+            const navDots = document.getElementById('nav-dots');
+            for (let i = 0; i < 8; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => goToSlide(i));
+                navDots.appendChild(dot);
+            }
+
+            // Initialize charts
+            createContributorsChart();
+            createWordsDisplay();
+            createFilesList();
+            createMonthlyChart();
+            createTimeCharts();
+            setBranchesData();
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    prevSlide();
+                }
+            });
+        }
+
+        function createContributorsChart() {
+            const ctx = document.getElementById('contributors-chart').getContext('2d');
+            
+            // Filter contributors with at least 10 commits
+            const filteredContributors = data.contributors.filter(c => c.count >= 10);
+            const labels = filteredContributors.map(c => c.name);
+            const counts = filteredContributors.map(c => c.count);
+
+            // Register datalabels plugin if available
+            if (typeof ChartDataLabels !== 'undefined') {
+                Chart.register(ChartDataLabels);
+            }
+
+            charts.contributors = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Commits',
+                        data: counts,
+                        backgroundColor: 'rgba(255, 193, 7, 0.8)',
+                        borderColor: 'rgba(255, 160, 0, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: false
+                        },
+                        datalabels: {
+                            anchor: 'end',
+                            align: 'top',
+                            color: '#1a1a1a',
+                            font: {
+                                weight: 'bold',
+                                size: 16
+                            },
+                            formatter: (value) => value.toLocaleString()
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 45,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        }
+                    }
+                },
+                plugins: typeof ChartDataLabels !== 'undefined' ? [ChartDataLabels] : []
+            });
+        }
+
+        function createWordsDisplay() {
+            const container = document.getElementById('words-container');
+            data.topWords.forEach((item, index) => {
+                const wordEl = document.createElement('div');
+                wordEl.className = 'word-item';
+                wordEl.style.fontSize = `${1.2 + (10 - index) * 0.1}rem`;
+                wordEl.innerHTML = `
+                    <span>${item.word}</span>
+                    <span class="word-count">${item.count}</span>
+                `;
+                container.appendChild(wordEl);
+            });
+        }
+
+        function createFilesList() {
+            const list = document.getElementById('files-list');
+            data.topFiles.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'file-item';
+                li.innerHTML = `
+                    <span class="file-name">${item.file}</span>
+                    <span class="file-changes">${item.changes} изменений</span>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function createMonthlyChart() {
+            const ctx = document.getElementById('monthly-chart').getContext('2d');
+            const labels = data.monthly.map(m => m.month);
+            const counts = data.monthly.map(m => m.count);
+
+            charts.monthly = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Коммитов',
+                        data: counts,
+                        borderColor: 'rgba(255, 160, 0, 1)',
+                        backgroundColor: 'rgba(255, 193, 7, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: 'rgba(255, 160, 0, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createTimeCharts() {
+            // Weekday chart
+            const weekdayCtx = document.getElementById('weekday-chart').getContext('2d');
+            const weekdayLabels = data.timeData.weekday.map(d => d.day);
+            const weekdayCounts = data.timeData.weekday.map(d => d.count);
+
+            charts.weekday = new Chart(weekdayCtx, {
+                type: 'bar',
+                data: {
+                    labels: weekdayLabels,
+                    datasets: [{
+                        label: 'Commits',
+                        data: weekdayCounts,
+                        backgroundColor: 'rgba(255, 193, 7, 0.8)',
+                        borderColor: 'rgba(255, 160, 0, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Hour chart
+            const hourCtx = document.getElementById('hour-chart').getContext('2d');
+            const hourLabels = data.timeData.hour.map(h => `${h.hour}:00`);
+            const hourCounts = data.timeData.hour.map(h => h.count);
+
+            charts.hour = new Chart(hourCtx, {
+                type: 'line',
+                data: {
+                    labels: hourLabels,
+                    datasets: [{
+                        label: 'Commits',
+                        data: hourCounts,
+                        borderColor: 'rgba(255, 160, 0, 1)',
+                        backgroundColor: 'rgba(255, 193, 7, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 45
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function setBranchesData() {
+            document.getElementById('total-branches').textContent = 
+                data.branchData.totalBranches || 0;
+            document.getElementById('active-branches').textContent = 
+                data.branchData.activeBranches || 0;
+            document.getElementById('merge-commits').textContent = 
+                data.branchData.mergeCommits || 0;
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            if (currentSlide < 7) {
+                goToSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+
+        // Initialize
+        loadData();
+    </script>
+</body>
+</html>
+

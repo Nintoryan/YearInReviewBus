@@ -1,0 +1,700 @@
+{
+  "year": 2025,
+  "totalCommits": 7496,
+  "contributors": [
+    {
+      "name": "Anatoliy Grechko",
+      "count": 2260
+    },
+    {
+      "name": "Nintoryan",
+      "count": 1103
+    },
+    {
+      "name": "Rednik123",
+      "count": 545
+    },
+    {
+      "name": "Maksim Evdokimov",
+      "count": 513
+    },
+    {
+      "name": "Zzzasha",
+      "count": 486
+    },
+    {
+      "name": "Sergey Kupriyanov",
+      "count": 362
+    },
+    {
+      "name": "Artem Dzyuba",
+      "count": 336
+    },
+    {
+      "name": "ingaingovna",
+      "count": 258
+    },
+    {
+      "name": "=)",
+      "count": 256
+    },
+    {
+      "name": "Dailyobj",
+      "count": 253
+    },
+    {
+      "name": "Cyfers",
+      "count": 214
+    },
+    {
+      "name": "BUNYASH",
+      "count": 212
+    },
+    {
+      "name": "MotherofJackals",
+      "count": 202
+    },
+    {
+      "name": "azule",
+      "count": 202
+    },
+    {
+      "name": "rocketjump",
+      "count": 97
+    },
+    {
+      "name": "Ivan G",
+      "count": 72
+    },
+    {
+      "name": "Zybrag",
+      "count": 50
+    },
+    {
+      "name": "Bobi505",
+      "count": 31
+    },
+    {
+      "name": "evgeniitumanov",
+      "count": 27
+    },
+    {
+      "name": "Nedohuman25",
+      "count": 6
+    },
+    {
+      "name": "bobi505",
+      "count": 4
+    },
+    {
+      "name": "in011",
+      "count": 2
+    },
+    {
+      "name": "SOL-42",
+      "count": 2
+    },
+    {
+      "name": "cmd",
+      "count": 2
+    },
+    {
+      "name": "MentalImp",
+      "count": 1
+    }
+  ],
+  "topWords": [
+    {
+      "word": "bus",
+      "count": 1551
+    },
+    {
+      "word": "update",
+      "count": 1512
+    },
+    {
+      "word": "fix",
+      "count": 924
+    },
+    {
+      "word": "upd",
+      "count": 823
+    },
+    {
+      "word": "unity",
+      "count": 683
+    },
+    {
+      "word": "add",
+      "count": 512
+    },
+    {
+      "word": "prefab",
+      "count": 243
+    },
+    {
+      "word": "antenna",
+      "count": 180
+    },
+    {
+      "word": "c_9_p2_digsite",
+      "count": 171
+    },
+    {
+      "word": "zombie",
+      "count": 151
+    },
+    {
+      "word": "c_4_p2_ship",
+      "count": 124
+    },
+    {
+      "word": "ship",
+      "count": 120
+    },
+    {
+      "word": "boss",
+      "count": 115
+    },
+    {
+      "word": "art",
+      "count": 114
+    },
+    {
+      "word": "train",
+      "count": 103
+    },
+    {
+      "word": "fixes",
+      "count": 97
+    },
+    {
+      "word": "vfx",
+      "count": 97
+    },
+    {
+      "word": "stage",
+      "count": 94
+    },
+    {
+      "word": "cutscene",
+      "count": 93
+    },
+    {
+      "word": "origin",
+      "count": 93
+    },
+    {
+      "word": "remote",
+      "count": 92
+    },
+    {
+      "word": "tracking",
+      "count": 92
+    },
+    {
+      "word": "dump",
+      "count": 81
+    },
+    {
+      "word": "settings",
+      "count": 78
+    },
+    {
+      "word": "titan",
+      "count": 78
+    },
+    {
+      "word": "dig",
+      "count": 77
+    },
+    {
+      "word": "npc",
+      "count": 77
+    },
+    {
+      "word": "tribe",
+      "count": 73
+    },
+    {
+      "word": "scene",
+      "count": 73
+    },
+    {
+      "word": "dev",
+      "count": 73
+    },
+    {
+      "word": "c_7_p2_portcity",
+      "count": 70
+    },
+    {
+      "word": "refactoring",
+      "count": 68
+    },
+    {
+      "word": "for",
+      "count": 65
+    },
+    {
+      "word": "player",
+      "count": 65
+    },
+    {
+      "word": "asset",
+      "count": 62
+    },
+    {
+      "word": "attack",
+      "count": 62
+    },
+    {
+      "word": "weapon",
+      "count": 59
+    },
+    {
+      "word": "portcity",
+      "count": 59
+    },
+    {
+      "word": "dressing",
+      "count": 58
+    },
+    {
+      "word": "wip",
+      "count": 57
+    },
+    {
+      "word": "table",
+      "count": 56
+    },
+    {
+      "word": "animation",
+      "count": 56
+    },
+    {
+      "word": "camera",
+      "count": 56
+    },
+    {
+      "word": "c_7_portcity",
+      "count": 54
+    },
+    {
+      "word": "combat",
+      "count": 54
+    },
+    {
+      "word": "checkpoint",
+      "count": 53
+    },
+    {
+      "word": "added",
+      "count": 53
+    },
+    {
+      "word": "animations",
+      "count": 52
+    },
+    {
+      "word": "crane",
+      "count": 52
+    },
+    {
+      "word": "new",
+      "count": 51
+    },
+    {
+      "word": "fusion2",
+      "count": 51
+    },
+    {
+      "word": "base",
+      "count": 50
+    },
+    {
+      "word": "feature",
+      "count": 49
+    },
+    {
+      "word": "c_5_p2_tribe",
+      "count": 47
+    },
+    {
+      "word": "audio",
+      "count": 46
+    },
+    {
+      "word": "disable",
+      "count": 46
+    },
+    {
+      "word": "doris",
+      "count": 46
+    },
+    {
+      "word": "quest",
+      "count": 46
+    },
+    {
+      "word": "localization",
+      "count": 44
+    },
+    {
+      "word": "voiceovers",
+      "count": 44
+    },
+    {
+      "word": "workshop",
+      "count": 43
+    },
+    {
+      "word": "c_8_p2_train",
+      "count": 43
+    },
+    {
+      "word": "airship",
+      "count": 41
+    },
+    {
+      "word": "bank",
+      "count": 41
+    },
+    {
+      "word": "item",
+      "count": 41
+    },
+    {
+      "word": "demo",
+      "count": 40
+    },
+    {
+      "word": "digsite",
+      "count": 39
+    },
+    {
+      "word": "c_11_p2_airship",
+      "count": 39
+    },
+    {
+      "word": "ritual",
+      "count": 39
+    },
+    {
+      "word": "c_3_p2_antenna",
+      "count": 39
+    },
+    {
+      "word": "voiceover",
+      "count": 39
+    },
+    {
+      "word": "prt",
+      "count": 39
+    },
+    {
+      "word": "sound",
+      "count": 38
+    },
+    {
+      "word": "sync",
+      "count": 38
+    },
+    {
+      "word": "zombies",
+      "count": 36
+    },
+    {
+      "word": "improvements",
+      "count": 36
+    },
+    {
+      "word": "c_6_p2_ritual",
+      "count": 36
+    },
+    {
+      "word": "panel",
+      "count": 35
+    },
+    {
+      "word": "when",
+      "count": 35
+    },
+    {
+      "word": "arena",
+      "count": 34
+    },
+    {
+      "word": "some",
+      "count": 15
+    },
+    {
+      "word": "protocol",
+      "count": 11
+    },
+    {
+      "word": "robus",
+      "count": 10
+    },
+    {
+      "word": "enemy",
+      "count": 9
+    },
+    {
+      "word": "attacks",
+      "count": 8
+    },
+    {
+      "word": "jaeger",
+      "count": 8
+    },
+    {
+      "word": "errors",
+      "count": 7
+    },
+    {
+      "word": "containers",
+      "count": 7
+    },
+    {
+      "word": "gunner",
+      "count": 7
+    },
+    {
+      "word": "hold",
+      "count": 7
+    },
+    {
+      "word": "turret",
+      "count": 6
+    }
+  ],
+  "topFiles": [
+    {
+      "file": "Assets/Scenes/Production/C_9_P2_DigSite.unity",
+      "changes": 260
+    },
+    {
+      "file": "Assets/Scenes/Production/C_4_P2_Ship.unity",
+      "changes": 242
+    },
+    {
+      "file": "Assets/Scenes/Production/C_3_P2_Antenna.unity",
+      "changes": 194
+    },
+    {
+      "file": "Assets/Scenes/Production/C_7_P2_PortCity.unity",
+      "changes": 185
+    },
+    {
+      "file": "Assets/Prefabs/PlayableCharacters/Resources/_Player.prefab",
+      "changes": 165
+    },
+    {
+      "file": "Assets/Scenes/Production/C_5_P2_Tribe.unity",
+      "changes": 142
+    },
+    {
+      "file": "Assets/Scenes/Production/C_1_P2_Dump.unity",
+      "changes": 127
+    },
+    {
+      "file": "Assets/Scenes/Production/C_8_P2_Train.unity",
+      "changes": 116
+    },
+    {
+      "file": "Assets/Scenes/Tests/Modules/36.Titan.unity",
+      "changes": 111
+    },
+    {
+      "file": "Assets/Localization/AllTextsTable_ru.asset",
+      "changes": 107
+    }
+  ],
+  "monthly": [
+    {
+      "month": "Январь",
+      "count": 31
+    },
+    {
+      "month": "Февраль",
+      "count": 380
+    },
+    {
+      "month": "Март",
+      "count": 269
+    },
+    {
+      "month": "Апрель",
+      "count": 274
+    },
+    {
+      "month": "Май",
+      "count": 721
+    },
+    {
+      "month": "Июнь",
+      "count": 497
+    },
+    {
+      "month": "Июль",
+      "count": 766
+    },
+    {
+      "month": "Август",
+      "count": 842
+    },
+    {
+      "month": "Сентябрь",
+      "count": 931
+    },
+    {
+      "month": "Октябрь",
+      "count": 1063
+    },
+    {
+      "month": "Ноябрь",
+      "count": 739
+    },
+    {
+      "month": "Декабрь",
+      "count": 983
+    }
+  ],
+  "timeData": {
+    "weekday": [
+      {
+        "day": "Понедельники",
+        "count": 1336
+      },
+      {
+        "day": "Вторники",
+        "count": 1410
+      },
+      {
+        "day": "Среды",
+        "count": 1597
+      },
+      {
+        "day": "Четверги",
+        "count": 1628
+      },
+      {
+        "day": "Пятницы 🍺",
+        "count": 1379
+      },
+      {
+        "day": "Субботы 😈",
+        "count": 92
+      },
+      {
+        "day": "Воскресенья 💀",
+        "count": 54
+      }
+    ],
+    "hour": [
+      {
+        "hour": 0,
+        "count": 99
+      },
+      {
+        "hour": 1,
+        "count": 69
+      },
+      {
+        "hour": 2,
+        "count": 53
+      },
+      {
+        "hour": 3,
+        "count": 44
+      },
+      {
+        "hour": 4,
+        "count": 20
+      },
+      {
+        "hour": 5,
+        "count": 11
+      },
+      {
+        "hour": 6,
+        "count": 19
+      },
+      {
+        "hour": 7,
+        "count": 13
+      },
+      {
+        "hour": 8,
+        "count": 14
+      },
+      {
+        "hour": 9,
+        "count": 53
+      },
+      {
+        "hour": 10,
+        "count": 55
+      },
+      {
+        "hour": 11,
+        "count": 127
+      },
+      {
+        "hour": 12,
+        "count": 297
+      },
+      {
+        "hour": 13,
+        "count": 440
+      },
+      {
+        "hour": 14,
+        "count": 529
+      },
+      {
+        "hour": 15,
+        "count": 647
+      },
+      {
+        "hour": 16,
+        "count": 698
+      },
+      {
+        "hour": 17,
+        "count": 803
+      },
+      {
+        "hour": 18,
+        "count": 701
+      },
+      {
+        "hour": 19,
+        "count": 631
+      },
+      {
+        "hour": 20,
+        "count": 824
+      },
+      {
+        "hour": 21,
+        "count": 637
+      },
+      {
+        "hour": 22,
+        "count": 472
+      },
+      {
+        "hour": 23,
+        "count": 240
+      }
+    ]
+  },
+  "branchData": {
+    "totalBranches": 30,
+    "activeBranches": 26,
+    "mergeCommits": 1598
+  },
+  "generatedAt": "2025-12-29T18:16:54.463Z"
+}
