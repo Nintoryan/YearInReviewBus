@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Git Repository Year in Review 2025</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -13,11 +13,22 @@
             src: url('Busfont-Bold.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
+            font-display: swap;
         }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        :root {
+            --pad: clamp(16px, 4vw, 60px);
+            --dots-space: calc(48px + env(safe-area-inset-bottom, 0px));
+        }
+
+        html, body {
+            height: 100%;
         }
 
         body {
@@ -25,23 +36,34 @@
             background: linear-gradient(135deg, #FFD54F 0%, #FFB300 100%);
             color: #333;
             overflow: hidden;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .slideshow-container {
-            width: 100vw;
+            width: 100%;
             height: 100vh;
+            height: 100dvh;
             position: relative;
+            overflow: hidden;
         }
 
         .slide {
             width: 100%;
             height: 100%;
             display: none;
-            padding: 60px;
+            padding: max(var(--pad), env(safe-area-inset-top, 0px))
+                     max(var(--pad), env(safe-area-inset-right, 0px))
+                     calc(var(--pad) + var(--dots-space))
+                     max(var(--pad), env(safe-area-inset-left, 0px));
             background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
             position: absolute;
             top: 0;
             left: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
             page-break-after: always;
             page-break-inside: avoid;
         }
@@ -49,9 +71,13 @@
         .slide.active {
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
         }
+
+        /* Центрируем по вертикали, но если контент не влезает —
+           он скроллится с самого верха, а не обрезается сверху */
+        .slide.active > :first-child { margin-top: auto; }
+        .slide.active > :last-child { margin-bottom: auto; }
 
         /* Hero Slide */
         .hero-slide {
@@ -61,197 +87,167 @@
         }
 
         .hero-slide h1 {
-            font-size: 4rem;
-            margin-bottom: 2rem;
+            font-size: clamp(1.6rem, 5vw, 4rem);
+            line-height: 1.2;
+            margin-bottom: clamp(0.5rem, 2vh, 2rem);
             font-weight: normal;
             letter-spacing: 2px;
+            max-width: 20ch;
         }
 
         .hero-number {
-            font-size: 12rem;
+            font-size: clamp(3rem, min(15vw, 24vh), 12rem);
+            line-height: 1.1;
             font-weight: 700;
-            margin: 2rem 0;
+            margin: clamp(0.5rem, 3vh, 2rem) 0;
             text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+            white-space: nowrap;
         }
 
-        .hero-subtitle {
-            font-size: 2rem;
+        .hero-slide .hero-subtitle {
+            font-size: clamp(1.3rem, 3.5vw, 2rem);
             opacity: 0.9;
-            font-weight: normal;
+            margin-bottom: 0;
         }
 
         /* Regular Slides */
         .slide h2 {
-            font-size: 3rem;
-            margin-bottom: 2rem;
+            font-size: clamp(1.4rem, 3.5vw + 0.5rem, 3rem);
+            line-height: 1.2;
+            margin-bottom: clamp(1rem, 3vh, 2rem);
             color: #333;
             text-align: center;
             font-weight: 600;
+            max-width: 1100px;
+            flex-shrink: 0;
         }
 
         .slide-content {
             width: 100%;
             max-width: 1400px;
-            flex: 1;
+            flex: 1 0 auto;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
 
-        .chart-container {
+        .chart-slide .slide-content {
+            flex: 1 1 0;
+            min-height: auto; /* не сжимать графики меньше их min-height — лучше скролл */
+        }
+
+        .chart-container,
+        .chart-container-fullscreen {
             width: 100%;
-            height: 500px;
-            margin: 2rem 0;
             position: relative;
+            flex: 1 1 0;
+            min-height: 240px;
+            max-height: 600px;
+            margin: clamp(0.5rem, 2vh, 2rem) 0;
         }
 
         .chart-container-fullscreen {
-            width: 100%;
-            height: calc(100vh - 200px);
-            margin: 2rem 0;
-            position: relative;
+            min-height: 320px;
+            max-height: none;
         }
 
-        /* Contributors Bar Chart */
-        .contributors-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .contributor-item {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-left: 4px solid #FFD54F;
-        }
-
-        .contributor-name {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .contributor-count {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #FFB300;
+        .chart-container canvas,
+        .chart-container-fullscreen canvas {
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
         }
 
         /* Words Cloud */
         .words-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: clamp(0.4rem, 1.2vw, 1rem);
             justify-content: center;
-            margin-top: 2rem;
         }
 
         .word-item {
             background: linear-gradient(135deg, #FFD54F 0%, #FFB300 100%);
             color: #1a1a1a;
-            padding: 1rem 2rem;
+            padding: 0.55em 1.2em;
             border-radius: 50px;
-            font-size: 1.2rem;
+            font-size: clamp(0.85rem, 1.6vw, 1.3rem);
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.5em;
             box-shadow: 0 4px 15px rgba(255, 213, 79, 0.3);
+            white-space: nowrap;
+            max-width: 100%;
         }
 
         .word-count {
             background: rgba(255,255,255,0.3);
-            padding: 0.25rem 0.75rem;
+            padding: 0.2em 0.6em;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.75em;
         }
 
         /* Files List */
         .files-list {
             list-style: none;
-            margin-top: 2rem;
+            width: 100%;
         }
 
         .file-item {
             background: #f8f9fa;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
+            padding: clamp(0.75rem, 2vw, 1.5rem);
+            margin-bottom: clamp(0.5rem, 1.2vh, 1rem);
             border-radius: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
             border-left: 4px solid #FFB300;
         }
 
         .file-name {
             font-weight: bold;
-            font-size: 1.5rem;
+            font-size: clamp(0.85rem, 1.8vw, 1.5rem);
             color: #333;
             flex: 1;
-            word-break: break-all;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         .file-changes {
-            font-size: 1.3rem;
+            font-size: clamp(0.85rem, 1.6vw, 1.3rem);
             font-weight: 700;
             color: #FFB300;
-            margin-left: 1rem;
-        }
-
-        /* Timeline */
-        .timeline-container {
-            margin-top: 2rem;
-        }
-
-        /* Heatmap Style for Weekday/Hour */
-        .heatmap-container {
-            margin-top: 2rem;
-        }
-
-        .heatmap-grid {
-            display: grid;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .heatmap-cell {
-            padding: 0.75rem;
-            text-align: center;
-            border-radius: 4px;
-            font-weight: 600;
-            color: white;
+            white-space: nowrap;
         }
 
         /* Branches Summary */
         .branches-summary {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            gap: clamp(1rem, 2.5vw, 2rem);
         }
 
         .stat-card {
             background: linear-gradient(135deg, #FFD54F 0%, #FFB300 100%);
             color: #1a1a1a;
-            padding: 3rem;
+            padding: clamp(1.25rem, 4vw, 3rem);
             border-radius: 12px;
             text-align: center;
             box-shadow: 0 8px 25px rgba(255, 213, 79, 0.3);
         }
 
         .stat-value {
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 6vw, 4rem);
             font-weight: 700;
-            margin: 1rem 0;
+            margin: 0.5rem 0 0;
         }
 
         .stat-label {
-            font-size: 1.5rem;
+            font-size: clamp(1.05rem, 2vw, 1.5rem);
             opacity: 0.9;
             font-weight: normal;
         }
@@ -264,35 +260,48 @@
         }
 
         .celebration-slide h1 {
-            font-size: 5rem;
-            margin-bottom: 2rem;
+            font-size: clamp(2rem, 7vw, 5rem);
+            line-height: 1.15;
+            margin-bottom: clamp(1rem, 3vh, 2rem);
             font-weight: 700;
+            color: #fafafa;
             text-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
 
         .celebration-slide p {
-            font-size: 2rem;
+            font-size: clamp(1.3rem, 4vw, 3rem);
             opacity: 0.95;
-            line-height: 1.6;
-            max-width: 800px;
+            line-height: 1.4;
+            max-width: 900px;
             margin: 0 auto;
         }
 
+        .celebration-slide p.signature {
+            margin-top: clamp(1rem, 3vh, 2rem);
+            font-size: clamp(1.1rem, 3.2vw, 2.5rem);
+            opacity: 0.8;
+        }
+
         .emoji {
-            font-size: 6rem;
-            margin: 2rem 0;
+            font-size: clamp(3.5rem, min(10vw, 14vh), 6rem);
+            margin: clamp(0.5rem, 3vh, 2rem) 0;
             display: block;
         }
 
         /* Navigation */
         .nav-dots {
             position: fixed;
-            bottom: 30px;
+            bottom: calc(clamp(12px, 3vh, 30px) + env(safe-area-inset-bottom, 0px));
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             gap: 10px;
             z-index: 1000;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
         }
 
         .nav-dot {
@@ -302,6 +311,14 @@
             background: #1A1A1A;
             cursor: pointer;
             transition: all 0.3s;
+            position: relative;
+        }
+
+        /* Увеличенная зона нажатия для пальца */
+        .nav-dot::after {
+            content: '';
+            position: absolute;
+            inset: -8px -5px;
         }
 
         .nav-dot.active {
@@ -309,17 +326,53 @@
             transform: scale(1.3);
         }
 
+        /* Phones */
+        @media (max-width: 600px) {
+            .hero-slide h1 { letter-spacing: 1px; }
+
+            .file-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.25rem;
+            }
+
+            .word-item { padding: 0.45em 0.9em; }
+
+            .nav-dots { gap: 8px; }
+            .nav-dot { width: 9px; height: 9px; }
+
+            .chart-container { min-height: 220px; }
+            .chart-container-fullscreen { min-height: 420px; }
+        }
+
+        /* Phones in landscape / low screens */
+        @media (max-height: 500px) {
+            .slide h2 { margin-bottom: 0.5rem; }
+            .chart-container { min-height: 180px; }
+            .chart-container-fullscreen { min-height: 260px; }
+        }
+
         /* Print Styles */
         @media print {
             body {
                 background: white;
+                overflow: visible;
+            }
+
+            .slideshow-container {
+                height: auto;
+                overflow: visible;
             }
 
             .slide {
                 display: flex !important;
+                flex-direction: column;
+                align-items: center;
                 page-break-after: always;
                 page-break-inside: avoid;
                 position: relative;
+                height: 100vh;
+                overflow: visible;
             }
 
             .nav-dots {
@@ -336,24 +389,18 @@
         }
 
         /* Loading State */
-        .loading {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            color: white;
-            font-size: 1.5rem;
-        }
-
+        .loading,
         .error {
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            height: 100dvh;
             color: white;
             font-size: 1.5rem;
             text-align: center;
             padding: 2rem;
+            white-space: pre-line;
         }
     </style>
 </head>
@@ -366,11 +413,11 @@
         <div class="slide hero-slide active" data-slide="0">
             <h1>За 2025 год команда BUS🚌 сделала</h1>
             <div class="hero-number" id="total-commits">0</div>
-            <h1 class="hero-subtitle">комитов.</div>
+            <h1 class="hero-subtitle">комитов.</h1>
         </div>
 
         <!-- Slide 2: Contributors -->
-        <div class="slide" data-slide="1">
+        <div class="slide chart-slide" data-slide="1">
             <h2>А кто именно это сделал?</h2>
             <div class="slide-content">
                 <div class="chart-container-fullscreen">
@@ -396,7 +443,7 @@
         </div>
 
         <!-- Slide 5: Monthly Timeline -->
-        <div class="slide" data-slide="4">
+        <div class="slide chart-slide" data-slide="4">
             <h2>Как мы взлетали с 0 до 1000 коммитов</h2>
             <div class="slide-content">
                 <div class="chart-container">
@@ -406,7 +453,7 @@
         </div>
 
         <!-- Slide 6: Weekday & Hour -->
-        <div class="slide" data-slide="5">
+        <div class="slide chart-slide" data-slide="5">
             <h2>И когда вы только успеваете🤔?</h2>
             <div class="slide-content">
                 <div class="chart-container">
@@ -442,9 +489,9 @@
         <!-- Slide 8: Celebration -->
         <div class="slide celebration-slide" data-slide="7">
             <span class="emoji">🎉</span>
-            <h1 style="color: #fafafa;">2025 год закомичен!</h1>
-            <p style="font-size: 3rem;">Спасибо за все ваши коммиты!</p>
-            <p style="margin-top: 2rem; font-size: 2.5rem; opacity: 0.8;">Всех люблю, всех с новым годом,<br> ваш CTO <3</p>
+            <h1>2025 год закомичен!</h1>
+            <p>Спасибо за все ваши коммиты!</p>
+            <p class="signature">Всех люблю, всех с новым годом,<br> ваш CTO <3</p>
         </div>
 
         <!-- Navigation Dots -->
@@ -489,6 +536,12 @@
                 navDots.appendChild(dot);
             }
 
+            // Chart defaults
+            if (typeof ChartDataLabels !== 'undefined') {
+                Chart.register(ChartDataLabels);
+            }
+            Chart.defaults.font.size = fs(13, 10);
+
             // Initialize charts
             createContributorsChart();
             createWordsDisplay();
@@ -496,6 +549,40 @@
             createMonthlyChart();
             createTimeCharts();
             setBranchesData();
+
+            // Swipe navigation (mobile)
+            let touchX = null, touchY = null;
+            const slideshow = document.getElementById('slideshow');
+            slideshow.addEventListener('touchstart', (e) => {
+                touchX = e.touches[0].clientX;
+                touchY = e.touches[0].clientY;
+            }, { passive: true });
+            slideshow.addEventListener('touchend', (e) => {
+                if (touchX === null) return;
+                const dx = e.changedTouches[0].clientX - touchX;
+                const dy = e.changedTouches[0].clientY - touchY;
+                touchX = touchY = null;
+                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                    dx < 0 ? nextSlide() : prevSlide();
+                }
+            }, { passive: true });
+
+            // Пересобираем графики при смене ориентации / ширины
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    Chart.defaults.font.size = fs(13, 10);
+                    if (charts.contributorsHorizontal !== isNarrow()) {
+                        createContributorsChart();
+                        charts.monthly.destroy();
+                        createMonthlyChart();
+                        charts.weekday.destroy();
+                        charts.hour.destroy();
+                        createTimeCharts();
+                    }
+                }, 150);
+            });
 
             // Keyboard navigation
             document.addEventListener('keydown', (e) => {
@@ -507,7 +594,13 @@
             });
         }
 
+        const isNarrow = () => window.innerWidth <= 700;
+        const fs = (desktop, mobile) => (isNarrow() ? mobile : desktop);
+
         function createContributorsChart() {
+            if (charts.contributors) {
+                charts.contributors.destroy();
+            }
             const ctx = document.getElementById('contributors-chart').getContext('2d');
             
             // Filter contributors with at least 10 commits
@@ -515,10 +608,11 @@
             const labels = filteredContributors.map(c => c.name);
             const counts = filteredContributors.map(c => c.count);
 
-            // Register datalabels plugin if available
-            if (typeof ChartDataLabels !== 'undefined') {
-                Chart.register(ChartDataLabels);
-            }
+            // На узких экранах — горизонтальные бары, чтобы имена читались
+            const horizontal = isNarrow();
+            charts.contributorsHorizontal = horizontal;
+            const valueAxis = horizontal ? 'x' : 'y';
+            const labelAxis = horizontal ? 'y' : 'x';
 
             charts.contributors = new Chart(ctx, {
                 type: 'bar',
@@ -533,8 +627,12 @@
                     }]
                 },
                 options: {
+                    indexAxis: horizontal ? 'y' : 'x',
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: {
+                        padding: horizontal ? { right: 48 } : { top: 28 }
+                    },
                     plugins: {
                         legend: {
                             display: false
@@ -543,32 +641,36 @@
                             display: false
                         },
                         datalabels: {
+                            display: true,
                             anchor: 'end',
-                            align: 'top',
+                            align: horizontal ? 'right' : 'top',
+                            clamp: true,
+                            clip: false,
                             color: '#1a1a1a',
                             font: {
                                 weight: 'bold',
-                                size: 16
+                                size: fs(16, 11)
                             },
                             formatter: (value) => value.toLocaleString()
                         }
                     },
                     scales: {
-                        y: {
+                        [valueAxis]: {
                             beginAtZero: true,
                             ticks: {
                                 precision: 0,
                                 font: {
-                                    size: 14
+                                    size: fs(14, 10)
                                 }
                             }
                         },
-                        x: {
+                        [labelAxis]: {
                             ticks: {
-                                maxRotation: 45,
-                                minRotation: 45,
+                                autoSkip: false,
+                                maxRotation: horizontal ? 0 : 45,
+                                minRotation: horizontal ? 0 : 45,
                                 font: {
-                                    size: 12
+                                    size: fs(12, 10)
                                 }
                             }
                         }
@@ -583,7 +685,6 @@
             data.topWords.forEach((item, index) => {
                 const wordEl = document.createElement('div');
                 wordEl.className = 'word-item';
-                wordEl.style.fontSize = `${1.2 + (0.9) * 0.1}rem`;
                 wordEl.innerHTML = `
                     <span>${item.word}</span>
                     <span class="word-count">${item.count}</span>
@@ -709,6 +810,9 @@
                     plugins: {
                         legend: {
                             display: false
+                        },
+                        datalabels: {
+                            display: !isNarrow()
                         }
                     },
                     scales: {
@@ -720,8 +824,10 @@
                         },
                         x: {
                             ticks: {
-                                maxRotation: 45,
-                                minRotation: 45
+                                autoSkip: true,
+                                maxTicksLimit: fs(24, 8),
+                                maxRotation: fs(45, 0),
+                                minRotation: fs(45, 0)
                             }
                         }
                     }
@@ -748,7 +854,11 @@
             currentSlide = index;
             
             slides[currentSlide].classList.add('active');
+            slides[currentSlide].scrollTop = 0;
             dots[currentSlide].classList.add('active');
+
+            // Графики создавались в скрытых слайдах — пересчитываем размер
+            Object.values(charts).forEach(c => c && typeof c.resize === 'function' && c.resize());
         }
 
         function nextSlide() {
